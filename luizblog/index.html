@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pescaria com Luiz - Blog de Pesca</title>
+    <style>
+        /* Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Tom azul-esverdeado de rio profundo */
+            background-color: #d2e4e6; 
+            color: #1e2d2f;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Cabeçalho */
+        header {
+            background: linear-gradient(135deg, #0f3d47, #1b6877);
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Menu de Navegação */
+        nav {
+            background-color: #09282e;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: #c8963e;
+            color: #fff;
+        }
+
+        /* Layout Principal */
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            gap: 30px;
+        }
+
+        .posts {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        /* Artigos/Posts */
+        .post {
+            background-color: #fff;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(9, 40, 46, 0.08);
+        }
+
+        .post h2 {
+            color: #0f3d47;
+            margin-bottom: 15px;
+        }
+
+        .post .meta {
+            font-size: 0.85rem;
+            color: #556b6e;
+            margin-bottom: 15px;
+        }
+
+        .image-wrapper {
+            width: 100%;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Estilização das Tabelas */
+        .fish-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .fish-table th {
+            background-color: #1b6877;
+            color: white;
+            text-align: left;
+            padding: 12px;
+        }
+
+        .fish-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2ecee;
+        }
+
+        .fish-table tr:nth-child(even) {
+            background-color: #f7fbfc;
+        }
+
+        .badge-artificial {
+            background-color: #1b6877;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .badge-natural {
+            background-color: #c8963e;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Lateral (Sidebar) */
+        .widget {
+            background-color: #fff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(9, 40, 46, 0.08);
+            border-left: 5px solid #c8963e;
+        }
+
+        .widget h3 {
+            color: #0f3d47;
+            margin-bottom: 15px;
+        }
+
+        .widget p {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .widget ul {
+            list-style: none;
+        }
+
+        .widget ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2ecee;
+        }
+
+        .widget ul li a {
+            color: #1b6877;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .widget ul li a:hover {
+            color: #0f3d47;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #09282e;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            .fish-table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>⚓ Pescaria com Luiz</h1>
+            <p>Dicas, histórias e as melhores técnicas de pesca</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#" class="active">Início</a></li>
+                <li><a href="#">Técnicas</a></li>
+                <li><a href="#">Equipamentos</a></li>
+                <li><a href="#">Sobre</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="posts">
+            
+            <!-- NOVO ARTIGO: As Melhores Iscas para Cada Peixe -->
+            <article class="post">
+                <h2>As Melhores Iscas para Cada Peixe: Acerte na Escolha</h2>
+                <div class="meta">Postado por Luiz em 12 de Agosto de 2026</div>
+                
+                <p>Usar a isca certa para o peixe alvo é o segredo que separa os profissionais dos amadores. Montei este guia rápido com as iscas mais eficientes do mercado e da natureza para os peixes mais cobiçados dos nossos rios:</p>
+
+                <table class="fish-table">
+                    <thead>
+                        <tr>
+                            <th>Peixe Alvo</th>
+                            <th>Tipo de Isca</th>
+                            <th>Melhores Opções</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tucunaré</strong></td>
+                            <td><span class="badge-artificial">Artificial</span></td>
+                            <td>Iscas de Superfície (Zaras, Sticks e Hélices) e Shads de silicone.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dourado</strong></td>
+                            <td><span class="badge-artificial">Artificial</span> / <span class="badge-natural">Natural</span></td>
+                            <td>Plugs de meia-água barulhentos (Inna, Bora) ou Tuviras vivas.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pintado / Cachara</strong></td>
+                            <td><span class="badge-natural">Natural</span></td>
+                            <td>Iscas vivas como Tuviras, Mussuns, pequenos Piaus ou Minhocuçu.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pacu / Tambaqui</strong></td>
+                            <td><span class="badge-natural">Natural</span></td>
+                            <td>Coquinhos de palmeira, massas de pesca, salsicha e miçangas.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Piapara / Piau</strong></td>
+                            <td><span class="badge-natural">Natural</span></td>
+                            <td>Milho verde cozido, caramujo picado e massas à base de farinha.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Truta</strong></td>
+                            <td><span class="badge-artificial">Artificial</span></td>
+                            <td>Micro spinners, colheres pequenas e moscas (Fly Fishing).</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><em>Dica do Luiz:</em> Sempre limpe e guarde suas iscas artificiais secas após a pescaria para evitar que as garatéias enferrujem!</p>
+            </article>
+
+            <!-- Artigo das Bacias Hidrográficas -->
+            <article class="post">
+                <h2>Quais Tipos de Peixe Tem em Cada Rio? Guia das Bacias</h2>
+                <div class="meta">Postado por Luiz em 12 de Agosto de 2026</div>
+                <p>Cada bacia hidrográfica possui características únicas de água e relevo que definem suas espécies nativas.</p>
+                
+                <table class="fish-table">
+                    <thead>
+                        <tr>
+                            <th>Bacia / Tipo de Rio</th>
+                            <th>Principais Espécies Nativas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Bacia Amazônica</strong></td>
+                            <td>Tucunaré Açu, Pirarucu, Tambaqui, Piraíba</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bacia do Prata</strong></td>
+                            <td>Dourado, Pintado, Cachara, Pacu, Piapara</td>
+                        </tr>
+                        <tr>
